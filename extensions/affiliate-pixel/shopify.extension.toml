@@ -1,0 +1,18 @@
+type = "web_pixel_extension"
+name = "Affiliate Pixel"
+handle = "affiliate-pixel"
+runtime_context = "strict"
+uid = "a8c27daf-4a0c-7bd4-96a0-311fb5cad2fe91eb4372"
+
+[settings]
+type = "object"
+
+[settings.fields.appUrl]
+name = "appUrl"
+description = "The app backend URL for conversion tracking"
+type = "single_line_text_field"
+
+[settings.fields.shop]
+name = "shop"
+description = "The shop domain"
+type = "single_line_text_field"

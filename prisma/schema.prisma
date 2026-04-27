@@ -1,0 +1,76 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model Affiliate {
+  id             String       @id @default(cuid())
+  shop           String
+  code           String
+  name           String
+  email          String?
+  commissionRate Float        @default(0.10)
+  isActive       Boolean      @default(true)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  conversions    Conversion[]
+
+  @@unique([shop, code])
+  @@index([shop])
+}
+
+model Conversion {
+  id              String    @id @default(cuid())
+  shop            String
+  affiliateId     String
+  affiliate       Affiliate @relation(fields: [affiliateId], references: [id])
+  orderId         String
+  orderTotal      Float
+  appCommission   Float
+  affiliatePayout Float
+  usageRecordId   String?
+  processedAt     DateTime  @default(now())
+
+  @@unique([shop, orderId])
+  @@index([shop])
+  @@index([affiliateId])
+}
+
+model Shop {
+  id             String    @id @default(cuid())
+  shop           String    @unique
+  subscriptionId String?
+  lineItemId     String?
+  installedAt    DateTime  @default(now())
+}
+
