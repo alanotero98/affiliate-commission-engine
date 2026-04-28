@@ -71,7 +71,7 @@ affiliate-commission-engine/
 ## Instalación y ejecución local
 
 ```bash
-git clone <repo-url>
+git clone "https://github.com/alanotero98/affiliate-commission-engine.git"
 cd affiliate-commission-engine
 npm install
 npm run dev        # migra la DB, abre tunnel y registra la app en Partners automáticamente
